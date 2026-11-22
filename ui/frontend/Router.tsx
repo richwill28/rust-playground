@@ -6,14 +6,13 @@ import { createRouter, PlainOrThunk, RouterObject, StoreArg } from './uss-router
 import UssRouter from './uss-router/Router';
 
 import qs from 'qs';
-import Route from 'route-parser';
+import { basePath } from './deployment';
 
 import * as actions from './actions';
 import { State } from './reducers';
 import { Channel, Edition, Mode, Page } from './types';
 
-const homeRoute = new Route('/');
-const helpRoute = new Route('/help');
+const helpPath = basePath + 'help';
 
 interface Substate {
   page: Page;
@@ -47,7 +46,7 @@ const stateToLocation = ({ page, configuration, output }: Substate): Partial<Pat
   switch (page) {
     case 'help': {
       return {
-        pathname: '/help',
+        pathname: helpPath,
       };
     }
 
@@ -59,20 +58,21 @@ const stateToLocation = ({ page, configuration, output }: Substate): Partial<Pat
         gist: output.gist.id,
       };
       return {
-        pathname: `/?${qs.stringify(query)}`,
+        pathname: basePath,
+        search: qs.stringify(query),
       };
     }
   }
 };
 
 const locationToAction = (location: Location): PlainOrThunk<State, UnknownAction> | null => {
-  const matchedHelp = helpRoute.match(location.pathname);
+  const matchedHelp = location.pathname.replace(/\/$/, '') === helpPath;
 
   if (matchedHelp) {
     return actions.helpPageLoad();
   }
 
-  const matched = homeRoute.match(location.pathname);
+  const matched = location.pathname.replace(/\/?$/, '/') === basePath;
 
   if (matched) {
     return actions.indexPageLoad(qs.parse(location.search.slice(1)));

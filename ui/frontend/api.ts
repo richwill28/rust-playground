@@ -1,17 +1,19 @@
 import * as z from 'zod';
 
+import { backendOffline, basePath, offlineMessage } from './deployment';
+
 export const routes = {
-  compile: '/compile',
-  execute: '/execute',
-  format: '/format',
-  clippy: '/clippy',
-  miri: '/miri',
-  macroExpansion: '/macro-expansion',
+  compile: basePath + 'compile',
+  execute: basePath + 'execute',
+  format: basePath + 'format',
+  clippy: basePath + 'clippy',
+  miri: basePath + 'miri',
+  macroExpansion: basePath + 'macro-expansion',
   meta: {
-    crates: '/meta/crates',
-    versions: '/meta/versions',
-    gistSave: '/meta/gist',
-    gistLoad: '/meta/gist/id',
+    crates: basePath + 'meta/crates',
+    versions: basePath + 'meta/versions',
+    gistSave: basePath + 'meta/gist',
+    gistLoad: basePath + 'meta/gist/id',
   },
 };
 
@@ -38,6 +40,7 @@ const ErrorResponse = z.object({
 type ErrorResponse = z.infer<typeof ErrorResponse>;
 
 async function fetchJson(url: FetchArg, args: RequestInit) {
+  if (backendOffline) throw new Error(offlineMessage);
   const headers = new Headers(args.headers);
   headers.set('Content-Type', 'application/json');
 

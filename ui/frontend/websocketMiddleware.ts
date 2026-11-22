@@ -1,3 +1,4 @@
+import { backendOffline, basePath } from './deployment';
 import { Middleware } from '@reduxjs/toolkit';
 import { z } from 'zod';
 
@@ -47,7 +48,7 @@ const reportWebSocketError = (() => {
     lastReportTime = now;
 
     try {
-      await fetch('/nowebsocket', {
+      await fetch(basePath + 'nowebsocket', {
         method: 'post',
         headers: {
           'Content-Type': 'application/json',
@@ -63,7 +64,7 @@ const reportWebSocketError = (() => {
 const openWebSocket = (currentLocation: Location) => {
   try {
     const wsProtocol = currentLocation.protocol === 'https:' ? 'wss://' : 'ws://';
-    const wsUri = [wsProtocol, currentLocation.host, '/websocket'].join('');
+    const wsUri = [wsProtocol, currentLocation.host, basePath, 'websocket'].join('');
     return new WebSocket(wsUri);
   } catch (e) {
     // WebSocket URL error or WebSocket is not supported by browser.
@@ -156,7 +157,7 @@ export const websocketMiddleware =
       window.setTimeout(connect, delay);
     };
 
-    connect();
+    if (!backendOffline) connect();
 
     return (next) => (action) => {
       if (socket && socket.readyState == socket.OPEN && sendActionOnWebsocket(action)) {

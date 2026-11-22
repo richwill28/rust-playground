@@ -29,7 +29,7 @@ const Link: React.FC<LinkProps> = (props) => {
   if (!router) { return null; }
 
   const location = router.provisionalLocation(action);
-  const href = location.pathname;
+  const href = location.pathname + (location.search ? '?' + location.search : '');
 
   return (
     <a {...anchorProps} href={href} onClick={realOnClick}>

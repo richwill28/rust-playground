@@ -29,6 +29,8 @@ import { useAppSelector } from './hooks';
 import { themeSelector } from './selectors';
 import { Theme } from './types';
 
+import { backendOffline } from './deployment';
+
 const store = configureStore(window);
 
 store.dispatch(client.updateLastVisitedAt());
@@ -75,8 +77,10 @@ configureRustErrors({
   getChannel: () => store.getState().configuration.channel,
 });
 
-store.dispatch(performCratesLoad());
-store.dispatch(performVersionsLoad());
+if (!backendOffline) {
+  store.dispatch(performCratesLoad());
+  store.dispatch(performVersionsLoad());
+}
 
 window.rustPlayground = {
   setCode: code => {

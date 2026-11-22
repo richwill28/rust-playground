@@ -5,7 +5,9 @@ import { merge } from 'lodash-es';
 import initializeLocalStorage from './local_storage';
 import { observer } from './observer';
 import reducer from './reducers';
+import { mainSnippet } from './reducers/code';
 import initializeSessionStorage from './session_storage';
+import { basePath } from './deployment';
 import { websocketMiddleware } from './websocketMiddleware';
 
 const editorDarkThemes = {
@@ -20,7 +22,7 @@ const editorDarkThemes = {
 };
 
 export default function configureStore(window: Window) {
-  const baseUrl = new URL('/', window.location.href).href;
+  const baseUrl = new URL(basePath, window.location.href).href;
   const websocket = websocketMiddleware(window);
 
   const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -36,15 +38,17 @@ export default function configureStore(window: Window) {
   const localStorage = initializeLocalStorage();
   const sessionStorage = initializeSessionStorage();
 
-  const preloadedState = produce(initialAppState, (initialAppState) =>
+  const preloadedState = produce(initialAppState, (draft) => {
     merge(
-      initialAppState,
+      draft,
       initialGlobalState,
       initialThemes,
       localStorage.initialState,
       sessionStorage.initialState,
-    ),
-  );
+    );
+    // Returning visitors may still have the original, untouched starter saved.
+    if (draft.code === mainSnippet) draft.code = initialAppState.code;
+  });
 
   const store = reduxConfigureStore({
     reducer,

@@ -1,3 +1,9 @@
+.offlineNotice {
+  margin: 0;
+  padding: 0.4em 1em;
+  font-size: var(--secondary-font-size);
+}
+
 .container {
   display: flex;
   flex-direction: column;

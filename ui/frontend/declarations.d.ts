@@ -23,6 +23,7 @@ declare module '*.svg' {
   export default content;
 }
 
+declare const PLAYGROUND_FRONTEND_ONLY: boolean;
 declare const ACE_KEYBINDINGS: string[];
 declare const ACE_THEMES: string[];
 

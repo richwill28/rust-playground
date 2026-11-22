@@ -107,6 +107,8 @@ const WebSocketStatus: React.FC = () => {
   }
 }
 
+import { backendOffline, offlineMessage } from './deployment';
+
 const Playground: React.FC = () => {
   const showNotifications = useAppSelector(selectors.anyNotificationsToShowSelector);
 
@@ -115,6 +117,7 @@ const Playground: React.FC = () => {
       <div className={styles.container}>
         <WebSocketStatus />
         <Header />
+        {backendOffline && <p className={styles.offlineNotice}>{offlineMessage}</p>}
         <ResizableArea />
       </div>
       { showNotifications && <Notifications />}

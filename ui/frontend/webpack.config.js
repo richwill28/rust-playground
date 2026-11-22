@@ -34,6 +34,7 @@ const productionFilenameTemplate = '[contenthash]';
 const productionChunkFilenameTemplate = '[chunkhash]';
 
 module.exports = function(_, argv) {
+  const frontendOnly = process.env.PLAYGROUND_FRONTEND_ONLY === '1';
   const isProduction = argv.mode === 'production';
   const filenameTemplate =
         isProduction ?
@@ -67,7 +68,7 @@ module.exports = function(_, argv) {
     },
 
     output: {
-      publicPath: 'assets/',
+      publicPath: frontendOnly ? '/research/partial-borrows-in-rust/assets/' : 'assets/',
       path: `${__dirname}/build/assets`,
       filename: `${filenameTemplate}.js`,
       chunkFilename: `${chunkFilenameTemplate}.js`,
@@ -145,6 +146,7 @@ module.exports = function(_, argv) {
 
     plugins: [
       new webpack.DefinePlugin({
+        PLAYGROUND_FRONTEND_ONLY: JSON.stringify(frontendOnly),
         ACE_KEYBINDINGS: JSON.stringify(allKeybindings),
         ACE_THEMES: JSON.stringify(allThemes),
       }),
