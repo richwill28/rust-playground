@@ -13,7 +13,7 @@
   "outputDirectory": "ui/frontend/build",
   "rewrites": [
     {
-      "source": "/research/partial-borrows-in-rust/assets/:path*",
+      "source": "/rust-playground/assets/:path*",
       "destination": "/assets/:path*"
     },
     {

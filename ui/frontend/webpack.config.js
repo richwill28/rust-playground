@@ -77,7 +77,7 @@ module.exports = function(_, argv) {
     },
 
     output: {
-      publicPath: frontendOnly ? '/research/partial-borrows-in-rust/assets/' : 'assets/',
+      publicPath: frontendOnly ? '/rust-playground/assets/' : 'assets/',
       path: `${__dirname}/build/assets`,
       filename: `${filenameTemplate}.js`,
       chunkFilename: `${chunkFilenameTemplate}.js`,
