@@ -3,8 +3,19 @@ FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND="noninteractive"
 
-# Install system dependencies including Docker
-RUN apt-get update && apt-get install -y \
+# Hetzner's build supplies the host CA bundle for the first HTTPS package fetch.
+RUN --mount=type=secret,id=hetzner_apt_ca \
+    set -eu; \
+    set --; \
+    if [ -f /run/secrets/hetzner_apt_ca ]; then \
+        sed -i \
+          -e 's|http://archive.ubuntu.com/ubuntu|https://mirror.hetzner.com/ubuntu/packages|g' \
+          -e 's|http://security.ubuntu.com/ubuntu|https://mirror.hetzner.com/ubuntu/security|g' \
+          /etc/apt/sources.list.d/ubuntu.sources; \
+        echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99hetzner-ipv4; \
+        set -- -o Acquire::https::CaInfo=/run/secrets/hetzner_apt_ca; \
+    fi; \
+    apt-get "$@" -o APT::Update::Error-Mode=any update && apt-get "$@" install -y \
     build-essential \
     cmake \
     curl \

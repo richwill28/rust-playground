@@ -5,6 +5,8 @@ services:
     image: playground-backend:local
     build:
       context: ..
+      secrets:
+        - hetzner_apt_ca
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -23,3 +25,7 @@ services:
 
 volumes:
   caddy-data:
+
+secrets:
+  hetzner_apt_ca:
+    file: /etc/ssl/certs/ca-certificates.crt
