@@ -1,6 +1,7 @@
 import { DeepPartial } from 'ts-essentials';
 
 import { State } from './reducers';
+import { restoreEditorCode } from './starterCode';
 
 type SimpleStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -20,10 +21,11 @@ interface InitializedStorage {
   clear: () => void;
 }
 
-export function removeVersion<T extends { version: unknown }>(data: T): Omit<T, 'version'> {
-  const munged: Record<string, unknown> = {...data};
-  delete munged.version;
-  return munged as Omit<T, 'version'>
+export function restoreSavedState<T extends { version: unknown; code: string; useStarterCode?: boolean }>(
+  saved: T,
+) {
+  const { version: _version, useStarterCode, ...state } = saved;
+  return { ...state, code: restoreEditorCode(state.code, useStarterCode) };
 }
 
 export class InMemoryStorage {

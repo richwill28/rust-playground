@@ -5,7 +5,6 @@ import { merge } from 'lodash-es';
 import initializeLocalStorage from './local_storage';
 import { observer } from './observer';
 import reducer from './reducers';
-import { mainSnippet } from './reducers/code';
 import initializeSessionStorage from './session_storage';
 import { basePath } from './deployment';
 import { websocketMiddleware } from './websocketMiddleware';
@@ -46,8 +45,6 @@ export default function configureStore(window: Window) {
       localStorage.initialState,
       sessionStorage.initialState,
     );
-    // Returning visitors may still have the original, untouched starter saved.
-    if (draft.code === mainSnippet) draft.code = initialAppState.code;
   });
 
   const store = reduxConfigureStore({

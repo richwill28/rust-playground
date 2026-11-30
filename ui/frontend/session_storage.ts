@@ -3,13 +3,13 @@
 // when we reopen a closed tab.
 
 import { State } from './reducers';
-import {removeVersion, initializeStorage, PartialState} from './storage';
-import { codeSelector } from './selectors';
+import {restoreSavedState, initializeStorage, PartialState} from './storage';
+import { starterCode } from './starterCode';
 
 const CURRENT_VERSION = 1;
 
 export function serialize(state: State): string {
-  const code = codeSelector(state);
+  const { code } = state;
 
   return JSON.stringify({
     version: CURRENT_VERSION,
@@ -17,6 +17,7 @@ export function serialize(state: State): string {
       primaryAction: state.configuration.primaryAction,
     },
     code,
+    useStarterCode: code === starterCode,
   });
 }
 
@@ -32,7 +33,7 @@ export function deserialize(savedState: string): PartialState {
   // live state. If that's no longer true, an additional renaming step
   // needs to be added.
 
-  return removeVersion(parsedState);
+  return restoreSavedState(parsedState);
 }
 
 export default initializeStorage({

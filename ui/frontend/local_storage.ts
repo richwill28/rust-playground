@@ -3,9 +3,9 @@
 // playground.
 
 import { State } from './reducers';
-import {removeVersion, initializeStorage, PartialState} from './storage';
+import {restoreSavedState, initializeStorage, PartialState} from './storage';
 import { AssemblyFlavor, DemangleAssembly, Editor, Orientation, PairCharacters, ProcessAssembly, Theme } from './types';
-import { codeSelector } from './selectors';
+import { starterCode } from './starterCode';
 
 const CURRENT_VERSION = 2;
 
@@ -33,6 +33,7 @@ interface V2Configuration {
     processAssembly: ProcessAssembly;
   };
   code: string;
+  useStarterCode?: boolean;
   notifications: object;
 }
 
@@ -55,7 +56,7 @@ interface V1Configuration {
 type CurrentConfiguration = V2Configuration;
 
 export function serialize(state: State): string {
-  const code = codeSelector(state);
+  const { code } = state;
   const conf: CurrentConfiguration = {
     version: CURRENT_VERSION,
     client: {
@@ -80,6 +81,7 @@ export function serialize(state: State): string {
       processAssembly: state.configuration.processAssembly,
     },
     code,
+    useStarterCode: code === starterCode,
     notifications: state.notifications,
   };
   return JSON.stringify(conf);
@@ -129,7 +131,7 @@ export function deserialize(savedState: string): PartialState {
   const result = migrate(parsedState);
   if (!result) { return undefined; }
 
-  return removeVersion(result);
+  return restoreSavedState(result);
 }
 
 export default initializeStorage({
