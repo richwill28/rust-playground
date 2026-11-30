@@ -1,0 +1,9 @@
+5-222-43-4.sslip.io {
+	@public path /health /execute /compile /evaluate.json /format /clippy /miri /macro-expansion /meta/* /websocket /nowebsocket
+	handle @public {
+		reverse_proxy backend:3000
+	}
+	handle {
+		respond 404
+	}
+}

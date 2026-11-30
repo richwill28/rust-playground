@@ -1,5 +1,8 @@
 #syntax=docker/dockerfile:1.5
 
+# Supply a local rustc build/cache with --build-context bootstrap-cache=PATH.
+FROM scratch AS bootstrap-cache
+
 FROM ubuntu:24.04 as toolchain
 
 ARG rust_repo="https://github.com/richwill28/rust.git"
@@ -39,7 +42,10 @@ ENV PATH=/playground/.cargo/bin:/playground/rust/build/x86_64-unknown-linux-gnu/
 WORKDIR /playground
 
 RUN git clone --branch "${rust_ref}" "${rust_repo}" /playground/rust && \
-    cd /playground/rust && \
+    mkdir -p /playground/rust/build/cache
+COPY --from=bootstrap-cache --chown=playground:playground / /playground/rust/build/cache/
+
+RUN cd /playground/rust && \
     python3 x.py build --stage 2 && \
     python3 x.py dist rust-src rustc-dev llvm-tools --stage 2 && \
     python3 x.py dist cargo --stage 2 && \

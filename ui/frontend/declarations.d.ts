@@ -24,6 +24,7 @@ declare module '*.svg' {
 }
 
 declare const PLAYGROUND_FRONTEND_ONLY: boolean;
+declare const PLAYGROUND_BACKEND_URL: string;
 declare const ACE_KEYBINDINGS: string[];
 declare const ACE_THEMES: string[];
 

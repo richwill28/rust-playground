@@ -1,19 +1,19 @@
 import * as z from 'zod';
 
-import { backendOffline, basePath, offlineMessage } from './deployment';
+import { backendBase, backendOffline, offlineMessage } from './deployment';
 
 export const routes = {
-  compile: basePath + 'compile',
-  execute: basePath + 'execute',
-  format: basePath + 'format',
-  clippy: basePath + 'clippy',
-  miri: basePath + 'miri',
-  macroExpansion: basePath + 'macro-expansion',
+  compile: backendBase + 'compile',
+  execute: backendBase + 'execute',
+  format: backendBase + 'format',
+  clippy: backendBase + 'clippy',
+  miri: backendBase + 'miri',
+  macroExpansion: backendBase + 'macro-expansion',
   meta: {
-    crates: basePath + 'meta/crates',
-    versions: basePath + 'meta/versions',
-    gistSave: basePath + 'meta/gist',
-    gistLoad: basePath + 'meta/gist/id',
+    crates: backendBase + 'meta/crates',
+    versions: backendBase + 'meta/versions',
+    gistSave: backendBase + 'meta/gist',
+    gistLoad: backendBase + 'meta/gist/id',
   },
 };
 

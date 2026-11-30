@@ -266,7 +266,7 @@
   },
   {
     "name": "chacha20",
-    "version": "0.10.0",
+    "version": "0.10.2",
     "id": "chacha20"
   },
   {

@@ -35,6 +35,15 @@ const productionChunkFilenameTemplate = '[chunkhash]';
 
 module.exports = function(_, argv) {
   const frontendOnly = process.env.PLAYGROUND_FRONTEND_ONLY === '1';
+  const backendUrl = process.env.PLAYGROUND_BACKEND_URL?.trim();
+  let backendBase = '';
+  if (backendUrl) {
+    const url = new URL(backendUrl);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
+      throw new Error('PLAYGROUND_BACKEND_URL must be an HTTP(S) URL with an optional path prefix');
+    }
+    backendBase = url.href.replace(/\/?$/, '/');
+  }
   const isProduction = argv.mode === 'production';
   const filenameTemplate =
         isProduction ?
@@ -147,6 +156,7 @@ module.exports = function(_, argv) {
     plugins: [
       new webpack.DefinePlugin({
         PLAYGROUND_FRONTEND_ONLY: JSON.stringify(frontendOnly),
+        PLAYGROUND_BACKEND_URL: JSON.stringify(backendBase),
         ACE_KEYBINDINGS: JSON.stringify(allKeybindings),
         ACE_THEMES: JSON.stringify(allThemes),
       }),

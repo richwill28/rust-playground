@@ -255,7 +255,7 @@ version = "=1.0.4"
 
 [dependencies.chacha20]
 package = "chacha20"
-version = "=0.10.0"
+version = "=0.10.2"
 features = ["rng"]
 default-features = false
 
@@ -2318,7 +2318,7 @@ version = "=1.0.4"
 
 [build-dependencies.chacha20]
 package = "chacha20"
-version = "=0.10.0"
+version = "=0.10.2"
 features = ["rng"]
 default-features = false
 
