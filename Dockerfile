@@ -3,8 +3,8 @@ FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND="noninteractive"
 
-# Hetzner's build supplies the host CA bundle for the first HTTPS package fetch.
-RUN --mount=type=secret,id=hetzner_apt_ca \
+# APT downloads as _apt, so this public CA bundle must be readable by that user.
+RUN --mount=type=secret,id=hetzner_apt_ca,mode=0444 \
     set -eu; \
     set --; \
     if [ -f /run/secrets/hetzner_apt_ca ]; then \
