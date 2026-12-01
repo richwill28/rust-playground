@@ -3,6 +3,7 @@ import 'core-js';
 import 'normalize.css/normalize.css';
 import './index.module.css';
 
+import { Analytics } from '@vercel/analytics/react';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
@@ -112,6 +113,13 @@ if (container) {
       <Router store={store} reducer={playgroundApp}>
         <ThemeProvider>
           <PageSwitcher />
+          {PLAYGROUND_FRONTEND_ONLY && (
+            <Analytics beforeSend={event => {
+              // Shared links can include the editor contents in the query string.
+              const url = new URL(event.url, window.location.origin);
+              return { ...event, url: url.origin + url.pathname };
+            }} />
+          )}
         </ThemeProvider>
       </Router>
     </Provider>,
